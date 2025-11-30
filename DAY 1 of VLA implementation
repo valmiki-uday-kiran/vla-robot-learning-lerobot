@@ -1,0 +1,37 @@
+## Day 1 – Environment Setup & VLA Pipeline Verification
+
+The goal of Day 1 was to set up a clean GPU-based development environment and verify that the Vision–Language–Action (VLA) data pipeline works correctly using the LeRobot framework.
+
+### System Configuration
+- OS: Ubuntu 24.04
+- GPU: NVIDIA GeForce RTX 3050 Laptop GPU (4 GB)
+- CUDA: 12.4
+- PyTorch: 2.6.0 + CUDA support
+- Python: 3.10 (Conda environment)
+
+### Environment Setup
+- Created a dedicated Conda environment for robotics ML:
+  [conda create -n lerobot python=3.10
+   conda activate lerobot]
+
+### Installed GPU-enabled PyTorch:
+[pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124]
+
+### LeRobot Installation
+- Cloned and installed the LeRobot framework in editable mode:
+[git clone https://github.com/huggingface/lerobot.git
+ cd lerobot
+ pip install -e .]
+
+### Dataset Visualization (VLA Proof)
+- Successfully visualized a VLA dataset episode using:
+[lerobot-dataset-viz --repo-id lerobot/pusht --episode-index 0]
+
+### Dataset Visualization (VLA Proof)
+- Successfully visualized a VLA dataset episode using:
+  * The Rerun viewer confirmed:
+  * Real robot camera stream
+  * Time-synchronized actions
+  * Episodic task execution
+
+
