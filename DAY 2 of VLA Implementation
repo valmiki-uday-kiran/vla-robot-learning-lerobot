@@ -1,0 +1,29 @@
+## Day 2 – LeRobot Dataset Inspection (VLA Data Pipeline)
+
+I explored the internal structure of the `lerobot/pusht` dataset used for Vision–Language–Action learning.
+
+### Dataset Scale
+- Total time steps: **25,650 frames**
+- Data is stored as episodic robot demonstrations.
+
+### Data Backend
+- The dataset is internally stored as a **Hugging Face Dataset (`hf_dataset`)** in Parquet format.
+- This enables efficient streaming, batching, and large-scale training.
+
+### Extracted Data Fields
+The following key components were observed:
+
+- `observation.state` → Robot joint state (proprioceptive input)
+- `action` → Ground-truth control command
+- `episode_index` → Demonstration ID
+- `frame_index` → Time index within the episode
+- `timestamp` → Temporal alignment
+- `next.reward`, `next.done`, `next.success` → RL-compatible signals
+- `task_index` → Task category
+
+### Action Space
+- Action vector dimension: **2**
+- This matches a planar push-control environment (Push-T).
+
+### Key Learning
+This dataset fully supports **Vision–Language–Action learning**, where supervision is provided directly through expert action demonstrations aligned with robot states and episodic task structure.
